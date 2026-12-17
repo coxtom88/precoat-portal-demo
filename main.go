@@ -29,7 +29,7 @@ type View struct {
 
 var page = template.Must(template.ParseFiles("portal.html"))
 
-func main() {
+func registerRoutes() {
 	http.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("dist/assets"))))
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
@@ -51,6 +51,10 @@ func main() {
 			log.Print(err)
 		}
 	})
+}
+
+func main() {
+	registerRoutes()
 	log.Println("Portal at http://127.0.0.1:8080")
 	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
 }
