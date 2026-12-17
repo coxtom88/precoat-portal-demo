@@ -16,3 +16,5 @@ dialog.workspace{width:min(980px,95vw);max-width:95vw;max-height:88vh;padding:0;
 [data-bs-theme=dark] .purple{background:#38324b;color:#cebcff}
 [data-bs-theme=dark] .orange{background:#44352a;color:#eec69d}
 @media(max-width:500px){.mast .top{flex-wrap:wrap;gap:6px 10px;padding-block:8px}.environment{font-size:.75rem}.mast .brand{font-size:1rem}}
+.hero .drawing{display:block;inset:0 0 0 34%;background:url("./coating-line.jpg") right 50% / cover no-repeat;mask-image:linear-gradient(to right,transparent,#000 42%);opacity:.88}.drawing .coil{display:none}
+@media(max-width:640px){.hero .drawing{left:18%;opacity:.4;mask-image:linear-gradient(to right,transparent,#000)}}
