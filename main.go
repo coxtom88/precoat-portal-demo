@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 )
 
@@ -55,6 +56,10 @@ func registerRoutes() {
 
 func main() {
 	registerRoutes()
-	log.Println("Portal at http://127.0.0.1:8080")
-	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
+	addr := "127.0.0.1:8080"
+	if len(os.Args) > 1 && os.Args[1] == "-demo" {
+		addr = "127.0.0.1:8787"
+	}
+	log.Println("Portal at http://" + addr)
+	log.Fatal(http.ListenAndServe(addr, nil))
 }
