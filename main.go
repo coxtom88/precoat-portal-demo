@@ -65,6 +65,13 @@ type View struct {
 var page = template.Must(template.ParseFiles("portal.html"))
 
 func registerRoutes() {
+	http.HandleFunc("/coilzone/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/coilzone/" {
+			http.NotFound(w, r)
+			return
+		}
+		http.ServeFile(w, r, "CoilZone.html")
+	})
 	http.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("dist/assets"))))
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
