@@ -34,8 +34,14 @@ document.addEventListener('click',e=>{
   refreshDirectory();return;
  }
  const demo=[...document.querySelectorAll('.demo-links .app')].find(b=>b.querySelector('strong').textContent===previews[name]);
- if(demo){demo.click();return}
+ if(demo){
+  demo.dataset.launcherName=name;
+  demo.click();
+  delete demo.dataset.launcherName;
+  return;
+ }
  const dlg=document.querySelector('dialog');
+ dlg.dataset.art=name;
  dlg.innerHTML='<header class="demo-head"><div><span class="eyebrow">DEVELOPMENT PREVIEW</span><h2 id="demo-title"></h2></div><button class="btn btn-light" data-close>Close</button></header><div class="demo-body">This application is shown as a launcher preview.</div>';
  dlg.querySelector('h2').textContent=name;dlg.showModal();
 });

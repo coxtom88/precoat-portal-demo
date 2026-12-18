@@ -58,6 +58,7 @@ function traceClick(e){
  history(traced).push({kind:'Released',note:'Cleared for shipment after passing reinspection.',at:new Date().toISOString()});save('Coil released. Shipping is now available in Order Tracking.');return true;
  }
  editing=null;notice='';traced=button.dataset.trace||'';traceSearch='';
+ launcherName='';
  if(button.hasAttribute('data-orders')){app='Order Tracking';category='Order management'}else{app='Coil Journey';category='Operations'}
  draw();dlg.querySelector('h2').tabIndex=-1;dlg.querySelector('h2').focus();return true;
 }
@@ -95,7 +96,9 @@ function report(){
  const metrics=prod?[['Coated weight',fmt(total(3))+' lb'],['Runs',data.length],['Average run',fmt(Math.round(total(3)/data.length))+' lb']]:quality?[['Inspections',total(4)],['Passed',total(5)],['Pass rate',(100*total(5)/total(4)).toFixed(1)+'%']]:[['Dispatches',total(6)],['On time',total(7)],['Late',total(6)-total(7)]];
  return '<div class="report-tools">'+field('Coating line',select('reportLine',['','Line A','Line B'].map(v=>'<option value="'+v+'" '+(line===v?'selected':'')+'>'+(v||'All lines')+'</option>').join('')))+'</div><div class="metrics">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>'+table(['Date','Line','Finish',...(prod?['Coated weight']:quality?['Inspected','Passed']:['Dispatched','On time'])],data.map(r=>[...r.slice(0,3),...(prod?[fmt(r[3])+' lb']:quality?r.slice(4,6):r.slice(6))]));
 }
+let launcherName='';
 function draw(){
+ dlg.dataset.art=launcherName||app;
  dlg.innerHTML='<header class="demo-head"><div><span class="eyebrow">'+esc(category)+' · SAMPLE DATA</span><h2 id="demo-title">'+esc(app)+'</h2></div><button class="btn btn-light" data-close>Close</button></header><div class="demo-body"><p role="status">'+esc(notice)+'</p>'+(app==='Coil Journey'?traceView():category==='Reporting'?report():category==='Data maintenance'?directory():app==='Coil Inventory'?inventory():orders())+'</div>';
 }
 function save(message){
@@ -104,6 +107,7 @@ function save(message){
 }
 document.addEventListener('click',e=>{
  const card=e.target.closest('.app');if(!card)return;
+ launcherName=card.dataset.launcherName||'';
  app=card.querySelector('strong').textContent;category=card.querySelector('small').textContent;editing=null;line='';notice='';traced='';traceSearch='';draw();dlg.showModal();
 });
 dlg.addEventListener('click',e=>{

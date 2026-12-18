@@ -24,3 +24,50 @@ dialog.workspace{width:min(980px,95vw);max-width:95vw;max-height:88vh;padding:0;
 @keyframes drawer-enter{from{transform:translateX(-100%)}to{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){#workspace-drawer[open]{animation:none}}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:24px;background:#173b71;color:#fff}.drawer-head small{letter-spacing:.13em;font-size:.74rem}.drawer-head h2{margin:4px 0 0}.drawer-sections{padding:12px}.drawer-sections details{border-bottom:1px solid var(--bs-border-color)}.drawer-sections summary{display:flex;align-items:center;gap:12px;padding:14px 10px;cursor:pointer;font-weight:600}.drawer-sections summary::-webkit-details-marker{display:none}.drawer-sections summary i:first-child{color:var(--bs-link-color);font-size:1.15rem}.drawer-sections summary i:last-child{margin-left:auto;font-size:.8rem}.drawer-sections details[open] summary i:last-child{transform:rotate(180deg)}.drawer-sections details[open]{background:var(--bs-tertiary-bg);border-radius:8px}.drawer-content{padding:2px 14px 18px}.drawer-content small,.drawer-meta{color:var(--bs-secondary-color)}#drawer-unread{font-weight:600;color:var(--bs-link-color);font-size:.78rem}.drawer-content p{margin-bottom:.6rem}.drawer-content ul{padding-left:1.25rem;overflow-wrap:anywhere}.drawer-link{display:block;padding:7px 0;border:0;background:transparent;color:var(--bs-link-color);text-decoration:underline}.drawer-content small{display:block;margin-top:8px}
 @media(max-width:680px){.workspace-menu span{display:none}.workspace-menu{min-width:38px}}
+
+/* The decorative layer stays between the title and the close control. */
+dialog.workspace .demo-head {
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(105deg,#122f55 25%,#163b6e 58%,#10294b);
+}
+.demo-head::before {
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ right:clamp(5.5rem,12%,8rem);top:50%;transform:translateY(-50%);
+ height:96%;aspect-ratio:1.25;
+ background-image:url("./app-header-art.jpg");background-size:600% 500%;
+ background-position:var(--art-x) var(--art-y);
+ mix-blend-mode:screen;opacity:.86;
+}
+.demo-head>div {background:linear-gradient(90deg,#122f55 80%,transparent);padding-right:1rem}
+.demo-head button{flex:none}
+@media(max-width:540px){.demo-head::before{height:74%;right:4.8rem;opacity:.45}.demo-head>div{background:linear-gradient(90deg,#122f55 88%,transparent)}}
+dialog[data-art="Production Q"], dialog[data-art="Production Reports"] {--art-x:0%;--art-y:0%}
+dialog[data-art="Production Planning"], dialog[data-art="Line Schedule"] {--art-x:20%;--art-y:0%}
+dialog[data-art="Recipes"], dialog[data-art="Coating Specs"] {--art-x:40%;--art-y:0%}
+dialog[data-art="Profitability"] {--art-x:60%;--art-y:0%}
+dialog[data-art="Material Resource Planning"] {--art-x:80%;--art-y:0%}
+dialog[data-art="Coil Test"], dialog[data-art="Quality Reports"] {--art-x:100%;--art-y:0%}
+dialog[data-art="Coil Test Container"] {--art-x:0%;--art-y:25%}
+dialog[data-art="Coil Map"], dialog[data-art="Coil Inventory"], dialog[data-art="Coil Journey"] {--art-x:20%;--art-y:25%}
+dialog[data-art="Lookup"] {--art-x:40%;--art-y:25%}
+dialog[data-art="Claim"] {--art-x:60%;--art-y:25%}
+dialog[data-art="Document Scanning"] {--art-x:80%;--art-y:25%}
+dialog[data-art="Master Codes"] {--art-x:100%;--art-y:25%}
+dialog[data-art="Query Reports"] {--art-x:0%;--art-y:50%}
+dialog[data-art="Data Transfer"] {--art-x:20%;--art-y:50%}
+dialog[data-art="DMS - Environmental"] {--art-x:40%;--art-y:50%}
+dialog[data-art="DMS - Safety"] {--art-x:60%;--art-y:50%}
+dialog[data-art="Calculations"] {--art-x:80%;--art-y:50%}
+dialog[data-art="Paint"] {--art-x:100%;--art-y:50%}
+dialog[data-art="Purchase Order"] {--art-x:0%;--art-y:75%}
+dialog[data-art="Orders"], dialog[data-art="Order Entry"], dialog[data-art="Order Tracking"] {--art-x:20%;--art-y:75%}
+dialog[data-art="Blend"] {--art-x:40%;--art-y:75%}
+dialog[data-art="Shipping"], dialog[data-art="Shipment Reports"] {--art-x:60%;--art-y:75%}
+dialog[data-art="Invoice"] {--art-x:80%;--art-y:75%}
+dialog[data-art="RRS"] {--art-x:100%;--art-y:75%}
+dialog[data-art="Employee"], dialog[data-art="Customer Master"] {--art-x:0%;--art-y:100%}
+dialog[data-art="Audit"] {--art-x:20%;--art-y:100%}
+dialog[data-art="Receiving"] {--art-x:40%;--art-y:100%}
+dialog[data-art="Precoat Links"] {--art-x:60%;--art-y:100%}
+dialog[data-art="Programmers"] {--art-x:80%;--art-y:100%}
+dialog[data-art="Settings"] {--art-x:100%;--art-y:100%}
