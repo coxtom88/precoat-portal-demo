@@ -4,3 +4,4 @@ import 'htmx.org';
 import './portal.css';
 import './demos.js';
 import './launcher.js';
+import './drawer.js';
